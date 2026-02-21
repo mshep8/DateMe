@@ -2,7 +2,19 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<h1>Date Spencer Hilton</h1>
+
+<div>
+    <p>Today is your lucky day. You may have the opportunity to date this...</p>
+    <img src="~/img/Running1.png" height="400"/>
+</div>
+
+<br/>
+
+<div>
+    <a asp-controller="Home" asp-action="DatingApplication">Fill out an application to date me.</a>
+</div>
+
+<div>
+    <a asp-controller="Home" asp-action="WaitList">View Wait List</a>
 </div>

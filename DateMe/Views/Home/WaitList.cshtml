@@ -1,19 +1,40 @@
-@page
-@model DateMe.Views.Home.WaitList
+@using DateMe.Models
+@model List<Application>
 
-@{
-    Layout = null;
-}
+<h1>Wait List</h1>
 
-<!DOCTYPE html>
+<table class="table table-bordered">
+    <thead class="fw-bold">
+    <tr>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Age</th>
+        <th>Phone</th>
+        <th>Major</th>
+        <th>Creeper and/or Stalker</th>
+    </tr>
+    </thead>
 
-<html>
-<head>
-    <title></title>
-</head>
-<body>
-<div>
-    
-</div>
-</body>
-</html>
+    <tbody>
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.FirstName</td>
+            <td>@a.LastName</td>
+            <td>@a.Age</td>
+            <td>@a.PhoneNumber</td>
+            <td>@a.Major.MajorName</td>
+            <td>@a.CreeperStalker</td>
+
+            <td>
+                <a class="btn btn-info btn-sm" asp-controller="Home" asp-action="Edit" asp-route-id="@a.ApplicationID">Edit</a>
+            </td>
+            <td>
+                <a class="btn btn-danger btn-sm" asp-controller="Home" asp-action="Delete" asp-route-id="@a.ApplicationID">Delete</a>
+            </td>
+
+
+        </tr>
+    }
+    </tbody>
+</table>

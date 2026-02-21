@@ -1,19 +1,15 @@
-@page
-@model DateMe.Views.Home.Delete
-
 @{
-    Layout = null;
+    ViewData["Title"] = "Confirm Deletion";
 }
+@model Application
 
-<!DOCTYPE html>
+<h2>Confirm Deletion</h2>
 
-<html>
-<head>
-    <title></title>
-</head>
-<body>
-<div>
+<h3>@Model.LastName, @Model.FirstName</h3>
+<form method="post">
     
-</div>
-</body>
-</html>
+    <input type="hidden" asp-for="ApplicationID" />
+    
+    <button type="submit">Delete</button>
+    <a class="btn btn-info" asp-controller="Home" asp-action="WaitList">Cancel</a>
+</form>

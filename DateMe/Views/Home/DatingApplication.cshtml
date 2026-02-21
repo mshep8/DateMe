@@ -1,19 +1,51 @@
-@page
-@model DateMe.Views.Home.DatingApplication
+@using DateMe.Models
+@model Application
 
-@{
-    Layout = null;
-}
+<h1>Dating Application</h1>
 
-<!DOCTYPE html>
+<div asp-validation-summary="All"></div>
 
-<html>
-<head>
-    <title></title>
-</head>
-<body>
-<div>
+<form method="post">
     
-</div>
-</body>
-</html>
+    <input type="hidden" asp-for="ApplicationID" />
+    
+    <label asp-for="FirstName">First Name:</label>
+    <input asp-for="FirstName"/>
+    <span asp-validation-for="FirstName"></span>
+    <br/>
+
+    <label asp-for="LastName">Last Name:</label>
+    <input asp-for="LastName"/>
+    <span asp-validation-for="LastName"></span>
+    <br/>
+
+    <label asp-for="Age">Age:</label>
+    <input asp-for="Age"/>
+    <span asp-validation-for="Age"></span>
+    <br/>
+
+    <label asp-for="PhoneNumber">Phone:</label>
+    <input asp-for="PhoneNumber"/>
+    <span asp-validation-for="PhoneNumber"></span>
+    <br/>
+
+    <label asp-for="MajorID">Major:</label>
+    <select asp-for="MajorID">
+        <option value="0">Select a Major</option>
+        @foreach (Major m in ViewBag.Majors)
+        {
+            <option value="@m.MajorID">@m.MajorName</option>
+        }
+    </select>
+    <span asp-validation-for="MajorID"></span>
+    <br/>
+
+    <label asp-for="CreeperStalker">Are you a Creeper and/or Stalker?</label>
+    <select asp-for="CreeperStalker">
+        <option value="true">Yes</option>
+        <option value="false">No</option>
+    </select>
+    <br/>
+
+    <button type="submit">Submit Application</button>
+</form>

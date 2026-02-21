@@ -1,19 +1,23 @@
-@page
-@model DateMe.Views.Confirmation
+@using DateMe.Models
+@model Application
 
-@{
-    Layout = null;
+@if (Model.CreeperStalker == false)
+{
+    <h2>Application Received. Thank you, @Model.FirstName!</h2>
+    <h3>You have been added to the wait list.</h3>
+
+    <p><strong>Name:</strong> @Model.FirstName @Model.LastName</p>
+    <p><strong>Age:</strong> @Model.Age</p>
+    <p><strong>Phone:</strong> @Model.PhoneNumber</p>
+
+    <br />
+    <a asp-controller="Home" asp-action="WaitList">View Wait List</a>
 }
+else
+{
+    <h2>I am already in a relationship.</h2>
+    <p>You were not added to the wait list.</p>
 
-<!DOCTYPE html>
-
-<html>
-<head>
-    <title></title>
-</head>
-<body>
-<div>
-    
-</div>
-</body>
-</html>
+    <br />
+    <a asp-controller="Home" asp-action="DatingApplication">Go Back</a>
+}
